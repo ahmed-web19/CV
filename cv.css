@@ -1,0 +1,97 @@
+:root{
+	--bg:#f6f8fb;
+	--card:#ffffff;
+	--accent:#0a66c2;
+	--muted:#6b7280;
+	--text:#111827;
+	--max-width:950px;
+	--radius:10px;
+	--gap:20px;
+	font-size:16px;
+}
+
+*{box-sizing:border-box}
+body{
+	margin:0;
+	font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background:var(--bg);
+	color:var(--text);
+	-webkit-font-smoothing:antialiased;
+}
+
+.cv-wrapper{
+	max-width:var(--max-width);
+	margin:30px auto;
+	display:grid;
+	grid-template-columns: 260px 1fr;
+	gap:var(--gap);
+	padding:24px;
+}
+
+.card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(16,24,40,0.06);}
+
+.side{display:flex;flex-direction:column;gap:16px}
+.avatar{
+	width:100%;
+	max-width:220px;
+	aspect-ratio:1/1;
+	background:linear-gradient(135deg,var(--accent),#3b82f6);
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	color:#fff;
+	font-weight:700;
+	font-size:36px;
+	border-radius:50%;
+	overflow:hidden; /* ensures images are cropped to the circle */
+}
+
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.name{margin:8px 0 0 0;font-size:20px}
+.title{margin:0;color:var(--muted);font-size:14px}
+
+.contact ul, .skills ul, .languages ul{list-style:none;padding:0;margin:0}
+.contact li,.languages li{font-size:14px;margin-bottom:8px}
+.contact a{color:var(--accent);text-decoration:none}
+.skill-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.skill-list li{background:#f3f4f6;padding:6px 8px;border-radius:6px;font-size:13px}
+
+.main{display:flex;flex-direction:column;gap:var(--gap)}
+.profile .full-name{margin:0;font-size:24px}
+.summary{margin-top:8px;color:var(--muted);line-height:1.5}
+
+.experience .job{margin-bottom:14px}
+.experience h4{margin:0;font-size:16px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.experience ul{margin:8px 0 0 20px}
+
+.education .school{margin-bottom:10px}
+
+.projects ul{margin:0;padding-left:20px}
+
+.note p{margin:0;color:var(--muted);font-size:13px}
+
+@media (max-width:900px){
+	.cv-wrapper{grid-template-columns:1fr; padding:14px}
+	.avatar{height:80px}
+}
+
+@media print{
+	body{background:white}
+	.cv-wrapper{box-shadow:none;grid-template-columns:1fr 2fr;margin:0;padding:0}
+	.card{box-shadow:none;border-radius:0}
+}
+
+/* Utility */
+.muted{color:var(--muted)}
+.underline{border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:2px}
+
+/* small screens tweaks */
+@media (max-width:480px){
+	:root{font-size:15px}
+	.cv-wrapper{gap:12px}
+}
+
+/* Print friendly link styling */
+a[href]:after{content:" (" attr(href) ")";font-size:12px;color:var(--muted)}
+
